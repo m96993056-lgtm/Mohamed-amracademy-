@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Amr Academy</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#121934;
+      --card:rgba(255,255,255,0.08);
+      --stroke:rgba(255,255,255,0.14);
+      --text:#f5f7ff;
+      --muted:#b7c0e0;
+      --brand:#5b8cff;
+      --brand2:#7a5cff;
+      --accent:#20d9a7;
+      --shadow:0 20px 50px rgba(0,0,0,.25);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(91,140,255,.25), transparent 28%),
+        radial-gradient(circle at top left, rgba(122,92,255,.18), transparent 22%),
+        linear-gradient(180deg, var(--bg), #0f1630 45%, #0b1020 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .container{width:min(1180px, calc(100% - 32px)); margin:auto}
+    .glass{
+      background:var(--card);
+      backdrop-filter: blur(18px);
+      border:1px solid var(--stroke);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(11,16,32,.72);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      min-height:78px;
+    }
+    .brand{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--text)}
+    .brand-badge{
+      width:48px; height:48px; border-radius:16px;
+      display:grid; place-items:center; font-weight:800;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow:0 14px 30px rgba(91,140,255,.35);
+    }
+    .brand h1{font-size:18px; margin:0}
+    .brand small{display:block; color:var(--muted); margin-top:4px}
+
+    .menu{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    .menu a, .lang-toggle{
+      color:var(--text); text-decoration:none; font-size:14px;
+      padding:10px 14px; border-radius:14px; border:1px solid transparent;
+      transition:.25s ease;
+      background:transparent;
+      cursor:pointer;
+    }
+    .menu a:hover, .lang-toggle:hover{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.1)}
+    .cta{
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      border:none !important;
+      box-shadow:0 12px 25px rgba(91,140,255,.28);
+    }
+
+    .hero{padding:42px 0 22px}
+    .hero-wrap{
+      display:grid; grid-template-columns:1.25fr .95fr; gap:26px; align-items:stretch;
+    }
+    .hero-card{padding:34px}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px; background:rgba(32,217,167,.12);
+      border:1px solid rgba(32,217,167,.25); color:#caffef; font-size:13px;
+    }
+    .hero h2{font-size:clamp(34px, 5vw, 58px); line-height:1.08; margin:16px 0 14px}
+    .hero p{font-size:18px; color:var(--muted); line-height:1.8; margin:0 0 22px}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
+    .btn{
+      padding:14px 18px; border-radius:16px; text-decoration:none; color:var(--text);
+      border:1px solid rgba(255,255,255,.12); display:inline-flex; gap:10px; align-items:center;
+      transition:.25s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg, var(--brand), var(--brand2)); border:none}
+
+    .hero-panel{padding:26px; display:grid; gap:16px}
+    .stat-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px}
+    .mini-card{padding:18px}
+    .mini-card h3{margin:0 0 8px; font-size:14px; color:var(--muted); font-weight:600}
+    .mini-card strong{font-size:28px}
+    .mini-card span{display:block; margin-top:8px; color:#d7def8; font-size:14px}
+    .feature-list{display:grid; gap:12px}
+    .feature-item{display:flex; gap:12px; align-items:flex-start; padding:14px 16px}
+    .feature-icon{
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(91,140,255,.25), rgba(122,92,255,.25));
+      flex:0 0 38px;
+    }
+    .feature-item strong{display:block; margin-bottom:4px}
+    .feature-item span{color:var(--muted); font-size:14px}
+
+    section{padding:24px 0}
+    .section-title{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:18px}
+    .section-title h3{margin:0; font-size:30px}
+    .section-title p{margin:0; color:var(--muted)}
+
+    .cards-3, .cards-4{display:grid; gap:18px}
+    .cards-3{grid-template-columns:repeat(3, 1fr)}
+    .cards-4{grid-template-columns:repeat(4, 1fr)}
+    .card{padding:22px}
+    .card .icon{
+      width:52px; height:52px; border-radius:16px; display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(91,140,255,.22), rgba(32,217,167,.18));
+      margin-bottom:16px; font-size:22px;
+    }
+    .card h4{margin:0 0 10px; font-size:20px}
+    .card p{margin:0; color:var(--muted); line-height:1.8; font-size:15px}
+
+    .course-card .tag, .product-card .tag, .blog-card .tag{
+      display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; margin-bottom:14px;
+      background:rgba(255,255,255,.08); color:#dce3ff; border:1px solid rgba(255,255,255,.08)
+    }
+    .course-meta, .product-meta{
+      display:flex; justify-content:space-between; gap:10px; margin-top:16px; color:#d8def5; font-size:14px
+    }
+
+    .wide-cta{padding:28px; display:grid; grid-template-columns:1.2fr .8fr; gap:18px; align-items:center}
+    .wide-cta h3{margin:0 0 10px; font-size:32px}
+    .wide-cta p{margin:0; color:var(--muted); line-height:1.8}
+    .wide-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-end}
+
+    .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .contact-card{padding:24px}
+    .contact-list{display:grid; gap:14px; margin-top:16px}
+    .contact-item{padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07)}
+    .contact-item strong{display:block; margin-bottom:6px}
+    .contact-item span{color:var(--muted)}
+
+    form{display:grid; gap:12px}
+    input, textarea{
+      width:100%; border:none; outline:none; color:var(--text); background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:15px 16px; font:inherit;
+    }
+    textarea{min-height:120px; resize:vertical}
+
+    footer{padding:26px 0 40px; color:var(--muted)}
+    .footer-wrap{
+      display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap;
+      padding-top:18px; border-top:1px solid rgba(255,255,255,.08)
+    }
+
+    .lang-en{display:none}
+    body.en{direction:ltr}
+    body.en .lang-ar{display:none}
+    body.en .lang-en{display:initial}
+    body:not(.en) .lang-ar{display:initial}
+    body:not(.en) .lang-en{display:none}
+
+    @media (max-width: 980px){
+      .hero-wrap, .wide-cta, .contact-wrap, .cards-3, .cards-4{grid-template-columns:1fr}
+      .wide-actions{justify-content:flex-start}
+      .nav{padding:14px 0; align-items:flex-start; flex-direction:column}
+      .menu{width:100%}
+    }
+    @media (max-width: 640px){
+      .hero h2{font-size:34px}
+      .hero-card, .hero-panel{padding:22px}
+      .stat-grid{grid-template-columns:1fr}
+      .section-title{flex-direction:column; align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="brand-badge">MA</div>
+        <div>
+          <h1>Mohamed Amr Academy</h1>
+          <small class="lang-ar">تعلم، اختبر، طوّر مستقبلك</small>
+          <small class="lang-en">Learn, get tested, build your future</small>
+        </div>
+      </a>
+      <div class="menu">
+        <a href="#home"><span class="lang-ar">الرئيسية</span><span class="lang-en">Home</span></a>
+        <a href="#courses"><span class="lang-ar">الكورسات</span><span class="lang-en">Courses</span></a>
+        <a href="#blog"><span class="lang-ar">المدونة</span><span class="lang-en">Blog</span></a>
+        <a href="#tests"><span class="lang-ar">الاختبارات</span><span class="lang-en">Tests</span></a>
+        <a href="#store"><span class="lang-ar">المتجر</span><span class="lang-en">Store</span></a>
+        <a href="#contact"><span class="lang-ar">تواصل معنا</span><span class="lang-en">Contact</span></a>
+        <button class="lang-toggle glass" id="langToggle">AR / EN</button>
+        <a class="cta" href="#contact"><span class="lang-ar">ابدأ الآن</span><span class="lang-en">Start Now</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-wrap">
+        <div class="hero-card glass">
+          <span class="eyebrow">
+            <span>✨</span>
+            <span class="lang-ar">تصميم مبدئي سريع لموقع أكاديمي شامل</span>
+            <span class="lang-en">Quick prototype for a complete academy website</span>
+          </span>
+          <h2>
+            <span class="lang-ar">منصة تعليمية متكاملة باسم <br> Mohamed Amr Academy</span>
+            <span class="lang-en">A complete educational platform for <br> Mohamed Amr Academy</span>
+          </h2>
+          <p>
+            <span class="lang-ar">واجهة حديثة واحترافية تجمع بين الكورسات، المدونة، الاختبارات، المتجر، والتواصل — في تجربة واحدة مناسبة للطلاب وأولياء الأمور والمدرسين.</span>
+            <span class="lang-en">A modern professional experience combining courses, blog, exams, store, and contact in one unified platform for students, parents, and instructors.</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#courses"><span class="lang-ar">استكشف الكورسات</span><span class="lang-en">Explore Courses</span></a>
+            <a class="btn glass" href="#tests"><span class="lang-ar">شاهد الاختبارات</span><span class="lang-en">View Tests</span></a>
+          </div>
+        </div>
+
+        <div class="hero-panel glass">
+          <div class="stat-grid">
+            <div class="mini-card glass">
+              <h3><span class="lang-ar">الكورسات</span><span class="lang-en">Courses</span></h3>
+              <strong>24+</strong>
+              <span><span class="lang-ar">برامج تعليمية متعددة المستويات</span><span class="lang-en">Multi-level learning programs</span></span>
+            </div>
+            <div class="mini-card glass">
+              <h3><span class="lang-ar">الاختبارات</span><span class="lang-en">Assessments</span></h3>
+              <strong>120+</strong>
+              <span><span class="lang-ar">بنك أسئلة وتقييمات ذكية</span><span class="lang-en">Question bank and smart testing</span></span>
+            </div>
+            <div class="mini-card glass">
+              <h3><span class="lang-ar">المقالات</span><span class="lang-en">Articles</span></h3>
+              <strong>80+</strong>
+              <span><span class="lang-ar">محتوى تعليمي وتوجيهي مستمر</span><span class="lang-en">Continuous educational content</span></span>
+            </div>
+            <div class="mini-card glass">
+              <h3><span class="lang-ar">المتجر</span><span class="lang-en">Store</span></h3>
+              <strong>40+</strong>
+              <span><span class="lang-ar">ملفات، كتب، ومواد تدريبية</span><span class="lang-en">Files, books, and training materials</span></span>
+            </div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item glass">
+              <div class="feature-icon">🎓</div>
+              <div>
+                <strong><span class="lang-ar">مسارات تعليمية كاملة</span><span class="lang-en">Complete learning tracks</span></strong>
+                <span><span class="lang-ar">من البداية للاحتراف مع متابعة واضحة للتقدم.</span><span class="lang-en">From beginner to advanced with clear progress tracking.</span></span>
+              </div>
+            </div>
+            <div class="feature-item glass">
+              <div class="feature-icon">🧠</div>
+              <div>
+                <strong><span class="lang-ar">اختبارات فورية</span><span class="lang-en">Instant assessments</span></strong>
+                <span><span class="lang-ar">تقييم سريع بعد كل درس مع نتائج وتحليلات مبسطة.</span><span class="lang-en">Quick post-lesson testing with easy result insights.</span></span>
+              </div>
+            </div>
+            <div class="feature-item glass">
+              <div class="feature-icon">🛒</div>
+              <div>
+                <strong><span class="lang-ar">متجر رقمي</span><span class="lang-en">Digital store</span></strong>
+                <span><span class="lang-ar">بيع ملازم وملفات ومراجعات نهائية داخل نفس الموقع.</span><span class="lang-en">Sell notes, digital files, and final reviews in one place.</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3><span class="lang-ar">ليه الموقع ده قوي؟</span><span class="lang-en">Why this concept works</span></h3>
+            <p><span class="lang-ar">مبني ليخدم الأكاديمية كهوية ومشروع تعليمي وتجاري في نفس الوقت</span><span class="lang-en">Built to serve the academy as a brand, education hub, and business platform</span></p>
+          </div>
+        </div>
+        <div class="cards-3">
+          <div class="card glass">
+            <div class="icon">📚</div>
+            <h4><span class="lang-ar">تعليم</span><span class="lang-en">Education</span></h4>
+            <p><span class="lang-ar">عرض الكورسات والبرامج الدراسية والمدرسين بطريقة واضحة ومقنعة.</span><span class="lang-en">Showcase programs, courses, and instructors in a clear and persuasive way.</span></p>
+          </div>
+          <div class="card glass">
+            <div class="icon">📝</div>
+            <h4><span class="lang-ar">تقييم</span><span class="lang-en">Assessment</span></h4>
+            <p><span class="lang-ar">اختبارات قصيرة وشهادات وإنجازات ترفع تفاعل الطلاب وتحفز الاستمرار.</span><span class="lang-en">Quizzes, certificates, and progress milestones to boost engagement.</span></p>
+          </div>
+          <div class="card glass">
+            <div class="icon">🚀</div>
+            <h4><span class="lang-ar">نمو</span><span class="lang-en">Growth</span></h4>
+            <p><span class="lang-ar">مدونة ومتجر وتواصل ذكي يساعدوا في التسويق وزيادة الثقة والمبيعات.</span><span class="lang-en">Blog, store, and smart contact features help marketing and trust building.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3><span class="lang-ar">الكورسات</span><span class="lang-en">Courses</span></h3>
+            <p><span class="lang-ar">نماذج محتوى ممكن تتعرض داخل الموقع</span><span class="lang-en">Sample course content for the platform</span></p>
+          </div>
+        </div>
+        <div class="cards-3">
+          <div class="card glass course-card">
+            <span class="tag"><span class="lang-ar">الأكثر طلبًا</span><span class="lang-en">Popular</span></span>
+            <h4><span class="lang-ar">أساسيات البرمجة</span><span class="lang-en">Programming Fundamentals</span></h4>
+            <p><span class="lang-ar">تعلم المنطق البرمجي، الخوارزميات، وبناء أول مشروع عملي.</span><span class="lang-en">Learn programming logic, algorithms, and build your first practical project.</span></p>
+            <div class="course-meta"><span>12 <span class="lang-ar">أسبوع</span><span class="lang-en">weeks</span></span><span>4.9 ★</span></div>
+          </div>
+          <div class="card glass course-card">
+            <span class="tag"><span class="lang-ar">للثانوية</span><span class="lang-en">High School</span></span>
+            <h4><span class="lang-ar">الرياضيات المتقدمة</span><span class="lang-en">Advanced Mathematics</span></h4>
+            <p><span class="lang-ar">شرح مبسط وتدريبات مكثفة واختبارات دورية لرفع المستوى.</span><span class="lang-en">Simplified explanations, intense practice, and recurring tests to improve results.</span></p>
+            <div class="course-meta"><span>18 <span class="lang-ar">وحدة</span><span class="lang-en">modules</span></span><span>4.8 ★</span></div>
+          </div>
+          <div class="card glass course-card">
+            <span class="tag"><span class="lang-ar">جديد</span><span class="lang-en">New</span></span>
+            <h4><span class="lang-ar">اللغة الإنجليزية الأكاديمية</span><span class="lang-en">Academic English</span></h4>
+            <p><span class="lang-ar">تأسيس قوي في القراءة والكتابة والمحادثة للمستوى الأكاديمي.</span><span class="lang-en">A strong foundation in reading, writing, and speaking for academic success.</span></p>
+            <div class="course-meta"><span>3 <span class="lang-ar">مستويات</span><span class="lang-en">levels</span></span><span>4.7 ★</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3><span class="lang-ar">المدونة</span><span class="lang-en">Blog</span></h3>
+            <p><span class="lang-ar">مقالات تعليمية وبوستات تساعد في جذب الزيارات من جوجل</span><span class="lang-en">Educational posts that can attract search traffic and build authority</span></p>
+          </div>
+        </div>
+        <div class="cards-3">
+          <div class="card glass blog-card">
+            <span class="tag"><span class="lang-ar">نصيحة دراسية</span><span class="lang-en">Study Tips</span></span>
+            <h4><span class="lang-ar">إزاي تنظم وقتك قبل الامتحانات</span><span class="lang-en">How to manage your time before exams</span></h4>
+            <p><span class="lang-ar">خطوات عملية لتقسيم المنهج والمراجعة بدون ضغط زائد.</span><span class="lang-en">Practical steps to divide your syllabus and revise with less stress.</span></p>
+          </div>
+          <div class="card glass blog-card">
+            <span class="tag"><span class="lang-ar">تعليم رقمي</span><span class="lang-en">Digital Learning</span></span>
+            <h4><span class="lang-ar">أفضل طريقة للاستفادة من الكورسات الأونلاين</span><span class="lang-en">Best ways to benefit from online courses</span></h4>
+            <p><span class="lang-ar">استراتيجيات الالتزام، التطبيق العملي، والمتابعة الأسبوعية.</span><span class="lang-en">Strategies for commitment, practice, and weekly follow-up.</span></p>
+          </div>
+          <div class="card glass blog-card">
+            <span class="tag"><span class="lang-ar">أولياء الأمور</span><span class="lang-en">Parents</span></span>
+            <h4><span class="lang-ar">كيف تدعم ابنك أكاديميًا</span><span class="lang-en">How to support your child academically</span></h4>
+            <p><span class="lang-ar">أفكار بسيطة لبناء بيئة تعلم مشجعة داخل البيت.</span><span class="lang-en">Simple ideas to create a supportive learning environment at home.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tests">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3><span class="lang-ar">الاختبارات</span><span class="lang-en">Tests & Assessments</span></h3>
+            <p><span class="lang-ar">قسم مخصص لقياس المستوى والمتابعة المستمرة</span><span class="lang-en">A dedicated area for skill measurement and continuous tracking</span></p>
+          </div>
+        </div>
+        <div class="cards-4">
+          <div class="card glass">
+            <div class="icon">⚡</div>
+            <h4><span class="lang-ar">اختبار سريع</span><span class="lang-en">Quick Quiz</span></h4>
+            <p><span class="lang-ar">5 إلى 10 أسئلة بعد كل درس.</span><span class="lang-en">5 to 10 questions after every lesson.</span></p>
+          </div>
+          <div class="card glass">
+            <div class="icon">📊</div>
+            <h4><span class="lang-ar">تحليل النتائج</span><span class="lang-en">Result Analytics</span></h4>
+            <p><span class="lang-ar">إظهار نقاط القوة والضعف لكل طالب.</span><span class="lang-en">Show strengths and weaknesses per learner.</span></p>
+          </div>
+          <div class="card glass">
+            <div class="icon">🏅</div>
+            <h4><span class="lang-ar">شهادات</span><span class="lang-en">Certificates</span></h4>
+            <p><span class="lang-ar">منح شهادة إتمام عند اجتياز المسار.</span><span class="lang-en">Issue completion certificates upon success.</span></p>
+          </div>
+          <div class="card glass">
+            <div class="icon">🎯</div>
+            <h4><span class="lang-ar">خطة تحسين</span><span class="lang-en">Improvement Plan</span></h4>
+            <p><span class="lang-ar">اقتراح دروس وتمارين حسب الأداء.</span><span class="lang-en">Recommend lessons and practice based on performance.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="store">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3><span class="lang-ar">المتجر</span><span class="lang-en">Store</span></h3>
+            <p><span class="lang-ar">مكان لبيع المواد التعليمية والمنتجات الرقمية</span><span class="lang-en">A place to sell educational materials and digital products</span></p>
+          </div>
+        </div>
+        <div class="cards-3">
+          <div class="card glass product-card">
+            <span class="tag"><span class="lang-ar">PDF</span><span class="lang-en">PDF</span></span>
+            <h4><span class="lang-ar">مذكرة مراجعة نهائية</span><span class="lang-en">Final Revision Notes</span></h4>
+            <p><span class="lang-ar">ملف منظم يشمل أهم الأسئلة والنقاط المركزة.</span><span class="lang-en">Organized revision notes with key questions and concepts.</span></p>
+            <div class="product-meta"><span><span class="lang-ar">منتج رقمي</span><span class="lang-en">Digital product</span></span><strong>$9</strong></div>
+          </div>
+          <div class="card glass product-card">
+            <span class="tag"><span class="lang-ar">كتاب</span><span class="lang-en">Book</span></span>
+            <h4><span class="lang-ar">دليل الطالب الذكي</span><span class="lang-en">Smart Student Guide</span></h4>
+            <p><span class="lang-ar">إرشادات دراسية وخطط تنظيم ومهارات تحصيل فعالة.</span><span class="lang-en">Study guidance, planning methods, and effective learning skills.</span></p>
+            <div class="product-meta"><span><span class="lang-ar">نسخة مطبوعة</span><span class="lang-en">Printed copy</span></span><strong>$15</strong></div>
+          </div>
+          <div class="card glass product-card">
+            <span class="tag"><span class="lang-ar">باقة</span><span class="lang-en">Bundle</span></span>
+            <h4><span class="lang-ar">اشتراك شهر تدريبي</span><span class="lang-en">Monthly Training Pass</span></h4>
+            <p><span class="lang-ar">وصول للكورسات المختارة، اختبارات، ومحتوى حصري.</span><span class="lang-en">Access to selected courses, tests, and exclusive content.</span></p>
+            <div class="product-meta"><span><span class="lang-ar">اشتراك</span><span class="lang-en">Subscription</span></span><strong>$29</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="wide-cta glass">
+          <div>
+            <h3><span class="lang-ar">جاهز نحول التصميم لنسخة كاملة؟</span><span class="lang-en">Ready to turn this into a full website?</span></h3>
+            <p><span class="lang-ar">النسخة الحالية عبارة عن نموذج أولي سريع. يقدر يتطور بسهولة لنسخة كاملة فيها صفحات إضافية، تسجيل دخول، لوحة تحكم، دفع إلكتروني، وربط واتساب.</span><span class="lang-en">This is a quick prototype. It can be expanded into a full website with extra pages, login, dashboard, online payments, and WhatsApp integration.</span></p>
+          </div>
+          <div class="wide-actions">
+            <a class="btn btn-primary" href="#contact"><span class="lang-ar">اطلب النسخة الكاملة</span><span class="lang-en">Request full version</span></a>
+            <a class="btn glass" href="#services"><span class="lang-ar">راجع المزايا</span><span class="lang-en">Review features</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-card glass">
+          <div class="section-title" style="margin-bottom:8px">
+            <div>
+              <h3><span class="lang-ar">تواصل معنا</span><span class="lang-en">Contact Us</span></h3>
+              <p><span class="lang-ar">قسم تواصل مناسب للحجوزات والاستفسارات</span><span class="lang-en">A contact area suitable for bookings and inquiries</span></p>
+            </div>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item"><strong><span class="lang-ar">البريد الإلكتروني</span><span class="lang-en">Email</span></strong><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2d44434b426d4042454c4048494c405f4c4e4c49484054034e4240">[email&#160;protected]</a></span></div>
+            <div class="contact-item"><strong><span class="lang-ar">واتساب</span><span class="lang-en">WhatsApp</span></strong><span>+20 100 000 0000</span></div>
+            <div class="contact-item"><strong><span class="lang-ar">مواعيد العمل</span><span class="lang-en">Working Hours</span></strong><span><span class="lang-ar">يوميًا من 10 صباحًا إلى 8 مساءً</span><span class="lang-en">Daily from 10 AM to 8 PM</span></span></div>
+          </div>
+        </div>
+        <div class="contact-card glass">
+          <form>
+            <input type="text" placeholder="الاسم / Name" />
+            <input type="email" placeholder="البريد الإلكتروني / Email" />
+            <input type="text" placeholder="الموضوع / Subject" />
+            <textarea placeholder="اكتب رسالتك هنا / Write your message here"></textarea>
+            <button type="button" class="btn btn-primary" style="justify-content:center"><span class="lang-ar">إرسال</span><span class="lang-en">Send</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>© 2026 Mohamed Amr Academy</div>
+      <div><span class="lang-ar">تصميم مبدئي سريع — قابل للتطوير الكامل</span><span class="lang-en">Quick prototype — ready for full development</span></div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const toggle = document.getElementById('langToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('en');
+      document.documentElement.lang = document.body.classList.contains('en') ? 'en' : 'ar';
+      document.documentElement.dir = document.body.classList.contains('en') ? 'ltr' : 'rtl';
+    });
+  </script>
+</body>
+            </html>
